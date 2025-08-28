@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+pytesseract
+opencv-python
+Pillow
+transformers
+torch
+Flask
+flask-cors
+python-dotenv
+werkzeug
+firebase-admin
+google-cloud-storage
+google-cloud-firestore
+python-multipart

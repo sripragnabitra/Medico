@@ -1,0 +1,34 @@
+# Python venv
+backend/.venv/
+backend/__pychahe__/
+
+# Firebase keys
+backend/medico-e7ebc-firebase-adminsdk-fbsvc-2a2b5efcbf.json
+
+# Flutter build
+frontend/build/
+
+# Dart / Flutter
+frontend/.dart_tool/
+frontend/.packages
+frontend/.pub/
+build/
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+frontend/.melos_tool/
+
+# Generated files
+frontend/pubspec.lock
+
+# IDE specific
+.vscode/
+.idea/
+*.iml
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
