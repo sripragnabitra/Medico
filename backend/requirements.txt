@@ -13,3 +13,5 @@ firebase-admin
 google-cloud-storage
 google-cloud-firestore
 python-multipart
+roboflow
+kagglehub

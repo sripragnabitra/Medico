@@ -1,20 +1,42 @@
 Prescription Management System
 
-A full-stack application to extract patient details, doctor details, illnesses, treatments, and medicines from prescription images, and store them in a database for each patient.
+A full-stack application to scan, preprocess, and extract structured data from medical prescriptions, storing each patient’s medical history securely.
 
-Built with:
+⚙️ Tech Stack
 
-Backend: FastAPI, Tesseract OCR, BERT, Firebase
+Backend
 
-Frontend: Flutter
+FastAPI (Python)
+
+OCR: TrOCR (Microsoft Transformer OCR)
+
+OpenCV (scanner-like preprocessing)
+
+Firebase Firestore (cloud database)
+
+Frontend
+
+Flutter (mobile app for patients & doctors)
+
+Dataset
+
+Roboflow (prescription dataset)
+
+Kaggle (handwritten medical prescriptions)
+
+Medicine dictionary (drug name correction)
 
 🚀 Features
 
-Upload prescription images via mobile app.
+📤 Upload prescription images via Flutter mobile app.
 
-OCR extraction of text using Tesseract.
+🔍 Preprocessing pipeline → converts photos into clean “scanner-like” images.
 
-BERT-based classification of extracted tokens:
+🧠 OCR with TrOCR → extracts text (doctor, patient, medicines, doses, illnesses, instructions).
+
+📊 Post-processing with medicine dictionary → corrects OCR spelling errors (e.g. Paracitamol → Paracetamol).
+
+🗂️ BERT-based classification (future) → auto-tag extracted tokens into categories:
 
 👨‍⚕️ Doctor details
 
@@ -26,90 +48,85 @@ BERT-based classification of extracted tokens:
 
 📝 Treatment instructions
 
-Unique patient ID → aggregates full medical history.
+🆔 Unique patient ID → aggregates all prescriptions into one medical history.
 
-Patients can login and view all past prescriptions in the app.
+📱 Patients can log in and view history on mobile app.
 
-🛠️ Project Structure
-backend/
-  app.py              # FastAPI main app
-  database.py         # Firebase integration
-  model.py            # BERT model for classification
-  ocr.py              # OCR extraction logic
-  schemas.py          # Pydantic schemas
-  requirements.txt    # Python dependencies
-  serviceAccountKey.json  # Firebase credentials
+📂 Project Structure
+medico/
+│
+├── backend/
+│   ├── app.py                 # FastAPI entrypoint
+│   ├── ocr.py                 # OCR pipeline (TrOCR + preprocessing)
+│   ├── model.py               # Classification (BERT / rule-based)
+│   ├── database.py            # Firebase Firestore integration
+│   ├── schemas.py             # Pydantic schemas
+│   ├── requirements.txt       # Python dependencies
+│   └── .env                   # Secrets (Roboflow, Firebase)
+│
+├── data/
+│   ├── prescriptions/         # Clean merged dataset (train/valid/test)
+│   ├── preprocessed/          # Scanner-like preprocessed images
+│   └── annotations/           # COCO/JSON annotations
+│
+├── scripts/
+│   ├── download_dataset.py    # Fetch Roboflow + Kaggle datasets
+│   ├── preprocess_dataset.py  # Clean + preprocess + fix annotations
+│   └── ...
+│
+├── frontend/
+│   ├── lib/                   # Flutter code
+│   │   ├── screens/           # Upload, History, Login
+│   │   ├── services/          # API integration
+│   │   └── widgets/           # Reusable UI
+│   ├── pubspec.yaml           # Flutter dependencies
+│   └── main.dart              # Entry point
+│
+└── README.md
 
-frontend/
-  lib/
-    screens/          # Login, Upload, History screens
-    services/         # API integration
-    widgets/          # Reusable UI components
-    main.dart         # Flutter entry point
-  pubspec.yaml        # Flutter dependencies
-
-⚡ Setup Instructions
+🛠️ Setup Instructions
 1. Clone the Repository
 git clone https://github.com/<your-username>/<your-repo>.git
-cd backend
+cd medico/backend
 
 2. Setup Virtual Environment
 python -m venv .venv
 .venv\Scripts\activate   # Windows
 source .venv/bin/activate  # Linux/Mac
 
-3. Install Python Dependencies
+3. Install Python and OCR Dependencies
+
+This project uses TrOCR (Transformer-based OCR) from Hugging Face.
 pip install -r requirements.txt
 
-4. Install Tesseract OCR
+4. Environment Variables
 
-⚠️ Required separately (not installed via pip).
+Add secrets in backend/.env:
 
-Windows:
-Download & install from UB Mannheim Tesseract Builds
-.
-Default path:
+ROBOFLOW_API_KEY=xxxx
+FIREBASE_CREDENTIALS=serviceAccountKey.json
 
-C:\Program Files\Tesseract-OCR\tesseract.exe
-
-
-Linux (Debian/Ubuntu):
-
-sudo apt-get update
-sudo apt-get install tesseract-ocr libtesseract-dev
-
-
-MacOS (Homebrew):
-
-brew install tesseract
-
-5. Configure Tesseract Path
-
-If Tesseract is not in your system PATH, add this line to ocr.py:
-
-import pytesseract
-pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-
-6. Run the Backend
+5. Run Backend
 uvicorn app:app --reload
 
-
-Open API docs: http://127.0.0.1:8000/docs
+Open API docs → http://127.0.0.1:8000/docs
 
 7. Setup Frontend (Flutter)
-cd frontend
+cd ../frontend
 flutter pub get
 flutter run
 
 ✅ TODOs
 
- Annotate sample prescriptions for BERT training.
+ Fine-tune TrOCR on prescription dataset.
 
- Train/fine-tune classification model.
+ Train BERT classifier for token categorization.
 
- Improve OCR preprocessing with OpenCV.
+ Expand drug dictionary (integrate with OpenFDA / Indian Medicine DB).
 
- Dockerize backend for easy deployment (future).
+ Connect Firebase Auth for secure patient login.
+
+ Dockerize backend for deployment.
 
 📖 License
 

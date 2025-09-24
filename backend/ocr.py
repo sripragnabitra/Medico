@@ -1,23 +1,17 @@
-import cv2
-import pytesseract
+from transformers import TrOCRProcessor, VisionEncoderDecoderModel
 from PIL import Image
+import torch, os
 
-# (Only if on Windows: set the tesseract.exe path manually)
-# pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+processor = TrOCRProcessor.from_pretrained("microsoft/trocr-large-handwritten")
+model = VisionEncoderDecoderModel.from_pretrained("microsoft/trocr-large-handwritten")
 
-# Load image
-image = cv2.imread("sample_prescriptions/sample1.jpg")
+def run_trocr(img_path):
+    image = Image.open(img_path).convert("RGB")
+    pixel_values = processor(images=image, return_tensors="pt").pixel_values
+    ids = model.generate(pixel_values, max_length=256, num_beams=5)
+    return processor.batch_decode(ids, skip_special_tokens=True)[0]
 
-# Preprocessing (improves accuracy)
-gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
-gray = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)[1]
-gray = cv2.medianBlur(gray, 3)
-
-# Save temp processed image
-cv2.imwrite("temp.png", gray)
-
-# Run OCR
-text = pytesseract.image_to_string(Image.open("temp.png"))
-
-print("Extracted Text:")
-print(text)
+if __name__ == "__main__":
+    test_path = "data/preprocessed/test/14.jpg"   # change filename to one that exists
+    print("Running TrOCR on:", test_path)
+    print("Extracted text:", run_trocr(test_path))
