@@ -35,3 +35,6 @@ Thumbs.db
 #Dataset
 data
 
+#Environmental Variables
+.env
+
